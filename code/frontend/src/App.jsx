@@ -15,11 +15,7 @@ function App() {
   useEffect(() => {
     const interval = setInterval(() => {
       if (isMonitoring) {
-        setSleepStages(prev => prev.map(stage => ({
-          ...stage,
-          duration: Math.max(0, stage.duration + (Math.random() - 0.5) * 0.2),
-          percentage: Math.max(0, Math.min(100, stage.percentage + (Math.random() - 0.5) * 2))
-        })))
+        setSleepStages(prev => { const stages = prev.map(stage => ({ ...stage, duration: Math.max(0, stage.duration + (Math.random() - 0.5) * 0.2) })); const total = stages.reduce((sum, stage) => sum + stage.duration, 0); return stages.map(stage => ({ ...stage, percentage: total ? stage.duration / total * 100 : 0 })); })
         setSleepScore(prev => Math.max(0, Math.min(100, prev + (Math.random() - 0.5) * 3)))
       }
     }, 3000)
@@ -40,6 +36,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-900/20 to-slate-900 p-8">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Synthetic sleep stages and scores; no wearable sensing or clinical advice. <button type="button" onClick={() => setIsMonitoring(v => !v)} aria-pressed={!isMonitoring}>{isMonitoring ? 'Pause simulation' : 'Resume simulation'}</button></div>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -100,7 +97,7 @@ function App() {
                     <Zap className="w-4 h-4 text-pink-400" />
                     <span className="text-sm">AI Optimizing</span>
                   </div>
-                  <span className={isMonitoring ? 'text-green-400' : 'text-gray-400'} text-sm">
+                  <span className={(isMonitoring ? 'text-green-400' : 'text-gray-400') + ' text-sm'}>
                     {isMonitoring ? 'Active' : 'Paused'}
                   </span>
                 </div>

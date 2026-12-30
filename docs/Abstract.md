@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Synthetic sleep stages and scores; no wearable sensing or clinical advice. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # NeuroSleep - AI-Driven Sleep Cycle Optimization Simulator
 
 ## Overview

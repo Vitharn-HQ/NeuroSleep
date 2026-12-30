@@ -7,10 +7,17 @@ from datetime import datetime
 
 app = FastAPI(title="NeuroSleep API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -36,7 +43,7 @@ class Recommendation(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "NeuroSleep API - AI Sleep Cycle Optimization", "version": "1.0.0"}
+    return {"message": "NeuroSleep API - AI Sleep Cycle Optimization (synthetic demo)", "version": "1.0.0"}
 
 @app.get("/health")
 async def health():
@@ -109,7 +116,7 @@ async def get_analytics():
 @app.post("/api/sleep-data")
 async def log_sleep_data(data: dict):
     return {
-        "message": "Sleep data logged successfully",
+        "message": "Demo sleep data acknowledgement; not persisted",
         "sleep_score": data.get("sleep_score", 0),
         "timestamp": datetime.now().isoformat()
     }
@@ -126,4 +133,4 @@ async def get_sleep_quality(date: str):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)
